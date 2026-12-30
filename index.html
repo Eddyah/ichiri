@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Ichiri</title>
+<meta
+name="description"
+content="Chaque session de concentration colore une estampe de Hiroshige et te fait avancer sur l'ancienne route du Tōkaidō, d'Edo à Kyoto."
+/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#13233f" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Ichiri" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icone/180.png" />
+<link rel="icon" type="image/png" sizes="64x64" href="icone/64.png" />
+<link rel="stylesheet" href="css/polices.css" />
+<link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<path id="at" d="M22.500 100A77.500 77.500 0 0 1 177.500 100" />
+<path id="ab" d="M13 100A87 87 0 0 0 187 100" />
+</svg>
+<main id="app">
+<div id="lan" hidden>
+<div id="lin">
+<div id="lim"><canvas id="lcv" aria-hidden="true"></canvas></div>
+</div>
+</div>
+<script src="js/moteurs/lancement.js"></script>
+<div id="somb" aria-hidden="true"></div>
+<section id="aide">
+<div id="aip" tabindex="0" role="group" aria-label="Comment ça marche"></div>
+<div class="body">
+<div id="aid" aria-hidden="true"><i></i><i></i><i></i></div>
+<button class="cta" id="ais"></button>
+<button class="alt" id="aio">Passer</button>
+</div>
+</section>
+<section id="depart">
+<div class="dsc">
+<div class="pic pano"><img id="dpi" src="e/1.jpg" alt="" /></div>
+<div class="body" style="padding-bottom: 20px">
+<div id="inst" hidden>
+<h2 class="t">Garde Ichiri sur ton écran d'accueil</h2>
+<p>
+Dans Safari, touche Partager, puis « Sur l'écran d'accueil ». Fais-le avant de partir : ton voyage est gardé dans cette icône, à part
+de Safari.
+</p>
+<button class="alt" id="instx">Plus tard</button>
+</div>
+<h1 class="name" style="font-size: 32px; margin-bottom: 10px" id="dpt">Jusqu'où vas-tu ?</h1>
+<p class="soft" style="margin: 0 0 14px">
+Une session de 25 min ou plus te donne une estampe. À l'arrivée, tu pourras continuer plus loin.
+</p>
+<div data-arr></div>
+<button class="lig" id="dpr" style="margin: 14px 0 0"><span>Tu as déjà un voyage ?</span><b>Ouvrir ta sauvegarde</b></button>
+</div>
+</div>
+<div class="dba">
+<button class="cta" data-go="plan">Choisir mon rythme</button
+><button class="alt brd" id="dpx" style="margin-top: 10px" hidden>Plus tard, revenir à l'accueil</button>
+</div>
+<nav></nav>
+</section>
+<section id="plan">
+<div class="dsc">
+<div class="pic pano" style="flex: 1 1 0"><img id="pli" src="e/1.jpg" alt="" /></div>
+<div class="roll" id="proll" aria-label="Les relais de ta route"></div>
+<div class="body" style="padding-bottom: 20px">
+<h1 class="name" style="font-size: 32px; margin-bottom: 10px">Ta marche</h1>
+<h2 class="rt" id="pot">Qui part sur la route ?</h2>
+<div id="po" role="group" aria-labelledby="pot"></div>
+<div class="rythme"></div>
+<h2 class="rt" style="margin-top: 14px">Fond sonore</h2>
+<button class="lig" id="rso2" style="margin-bottom: 0"></button>
+</div>
+</div>
+<div class="dba"><button class="cta" id="leave">Partir d'Edo</button></div>
+<nav></nav>
+</section>
+<section id="route">
+<div class="pic" id="hero">
+<div class="top row">
+<div>
+<h1 class="t" id="ex"></h1>
+<p id="exd"></p>
+</div>
+<p class="t" id="jd" style="font-size: 42px; line-height: 1"></p>
+</div>
+<button class="hc" data-go="carte">Toute la route</button>
+</div>
+<div class="body">
+<div class="row">
+<h2 class="name" id="next"></h2>
+<p id="dans" style="flex: none"></p>
+</div>
+<p class="soft" id="stat" style="margin: 4px 0 12px"></p>
+<div id="sem"></div>
+<div id="atd" hidden>
+<div id="atv" aria-hidden="true"></div>
+<div>
+<b>Session en pause</b>
+<p id="att_"></p>
+<div class="bar"><i id="atb"></i></div>
+</div>
+</div>
+<button class="cta" id="go"></button>
+<button class="alt" id="atf" hidden>Choisir une autre session</button>
+</div>
+<nav></nav>
+</section>
+<section id="session">
+<div class="pic" id="walk">
+<div class="top">
+<button class="sor" id="quit" aria-label="Arrêter et revenir à l'accueil">
+<svg
+width="18"
+height="18"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2.4"
+stroke-linecap="round"
+aria-hidden="true"
+>
+<path d="M6 6L18 18M18 6L6 18" /></svg
+>Arrêter</button
+><span id="pas"></span>
+</div>
+<p id="pim" role="status"></p>
+<div id="halte" role="status"></div>
+<div id="dep">
+<div class="ci"></div>
+<i class="bt"></i>
+</div>
+<button class="hc" id="dc" aria-expanded="false">Carte</button>
+</div>
+<div class="body" style="padding-bottom: 20px">
+<p id="to" class="t" style="font-size: 21px"></p>
+<div class="row" style="align-items: center; gap: 10px">
+<p class="clock" id="clock" role="timer"></p>
+<button class="hp" data-son></button>
+</div>
+<div class="bar"><i id="pb"></i></div>
+<div class="soft demo">
+<span id="dtx"></span>
+</div>
+<button class="cta" id="pause" style="background: var(--nuit-creuse); box-shadow: inset 0 0 0 1px var(--bord-clair)">
+S'arrêter à la maison de thé
+</button>
+</div>
+<div id="tea" hidden>
+<div id="tv"></div>
+<div class="body">
+<h2 class="name" style="font-size: 28px">Halte à la maison de thé</h2>
+<p class="soft" style="margin: 6px 0 14px">Tu peux quitter l'app, ta session t'attend.</p>
+<button class="cta" id="resume">Reprendre la route</button
+><button class="alt brd" id="stop" style="margin-top: 10px">Finir pour aujourd'hui<small>et revenir à l'accueil</small></button>
+</div>
+</div>
+</section>
+<section id="carte">
+<div class="pic" id="gc">
+<div class="top">
+<button class="back" data-go="route">
+<svg
+width="22"
+height="22"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2.4"
+stroke-linecap="round"
+aria-hidden="true"
+>
+<path d="M15 5L8 12L15 19" /></svg
+>Route
+</button>
+<p id="gn"></p>
+</div>
+<p id="gai">Pince pour zoomer, glisse pour te déplacer</p>
+</div>
+<div class="body" id="gco">
+<div class="gb"><button id="gr">Mon relais</button><button id="gl">Toute la route</button></div>
+<button class="cta" id="gcg">Continuer la route</button>
+</div>
+</section>
+<section id="arrivee">
+<div class="arh">
+<button class="back" id="arc">
+<svg
+width="22"
+height="22"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2.4"
+stroke-linecap="round"
+aria-hidden="true"
+>
+<path d="M15 5L8 12L15 19" /></svg
+>Carte</button
+><button class="sor" id="cpb">Carte postale</button>
+</div>
+<div id="ars">
+<div class="pic" id="arr"></div>
+<div class="panel washi">
+<div>
+<p class="soft" id="ah"></p>
+<h1 class="name" id="an" style="font-size: 32px"></h1>
+<p id="as" style="margin-top: 4px; font-size: 15px"></p>
+<p class="soft" id="astat" style="margin-top: 8px; font-size: 14px"></p>
+</div>
+<div class="rw" id="aseal"></div>
+<div class="mr" id="amr" hidden></div>
+</div>
+</div>
+<div class="body" style="padding-bottom: 6px">
+<div class="ag"><button class="cta" id="suite">Tamponner</button><button class="dch" id="dc1">Changer la durée</button></div>
+<div class="ag" id="agr"><button class="alt brd" id="rep"></button><button class="dch" id="dc2">Changer la durée</button></div>
+<div class="aa">
+<button class="alt" id="rest"></button><button class="alt brd" id="arx">S'arrêter ici<small>et revenir à l'accueil</small></button>
+</div>
+</div>
+</section>
+<div id="nub" role="status" hidden>
+<p><span>En route vers</span><b></b></p>
+</div>
+<div id="mov" class="washi" role="dialog" aria-label="Le mot du relais" hidden>
+<div id="mvs">
+<div id="mve">
+<img id="mvi" alt="" /><button class="back" id="mvf">
+<svg
+width="22"
+height="22"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2.4"
+stroke-linecap="round"
+aria-hidden="true"
+>
+<path d="M15 5L8 12L15 19" /></svg
+>Retour
+</button>
+</div>
+<div id="mvh">
+<div>
+<h1 class="name" id="mvn"></h1>
+<p class="soft" id="mvl"></p>
+</div>
+<div class="rw" id="mvt"></div>
+</div>
+<div class="mr" id="mvm"></div>
+</div>
+</div>
+<div id="cpo" role="dialog" aria-label="Carte postale" hidden>
+<div class="cpv"><img id="cpi" alt="Aperçu de ta carte postale" /></div>
+<div class="body" style="padding-bottom: 6px">
+<label for="cpm">Un petit mot, si tu veux</label
+><input id="cpm" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="Pensées de la route" />
+<p class="soft" id="cps" role="status"></p>
+<button class="cta" id="cpe">Envoyer</button>
+<div class="cpa"><button class="alt" id="cpg">Enregistrer l'image</button><button class="alt" id="cpf">Fermer</button></div>
+</div>
+</div>
+<section id="poste">
+<div class="pic" style="flex: 1 1 0">
+<img id="pi" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; display: block" />
+</div>
+<form class="body" id="pf" style="padding-bottom: 16px; border-top: 4px solid var(--sceau)">
+<h1 class="name" style="font-size: 28px" id="pn"></h1>
+<p style="margin-top: 6px; font-size: 15px">Fais un examen blanc avec tes propres ressources, puis entre ton score.</p>
+<div class="sc">
+<label for="s0">Vocabulaire et grammaire</label><input id="s0" type="number" inputmode="numeric" min="0" max="60" /><span>sur 60</span
+><label for="s1">Lecture</label><input id="s1" type="number" inputmode="numeric" min="0" max="60" /><span>sur 60</span
+><label for="s2">Écoute</label><input id="s2" type="number" inputmode="numeric" min="0" max="60" /><span>sur 60</span>
+</div>
+<p class="soft" id="ps" style="margin-bottom: 12px; font-size: 14px"></p>
+<button class="cta" type="submit">Présenter mon score</button
+><button class="alt brd" type="button" id="plt" style="margin-top: 10px">
+Faire l'examen plus tard<small>et revenir à l'accueil</small>
+</button>
+</form>
+</section>
+<section id="controle">
+<div
+class="washi"
+style="
+flex: 1;
+min-height: 0;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+gap: 18px;
+padding: 20px;
+text-align: center;
+"
+>
+<div class="rw" id="cr" style="width: min(230px, 31svh)"></div>
+<div>
+<h1 class="name" id="ct" style="font-size: 32px"></h1>
+<p id="cx" style="margin-top: 8px"></p>
+</div>
+</div>
+<div class="body" style="padding-bottom: 12px">
+<button class="cta" id="cgo">Continuer la route</button>
+<div class="ag" style="margin-top: 8px">
+<button class="alt" id="cre">Refaire le contrôle</button><button class="dch" id="dc3" hidden>Changer la durée</button>
+</div>
+<button class="alt brd" id="crs" style="margin-top: 8px" hidden>S'arrêter ici<small>sceau et mot vont aussi dans le carnet</small></button>
+</div>
+</section>
+<section id="reglages">
+<div class="body" style="padding-bottom: 8px">
+<h1 class="name" style="font-size: 32px">Réglages</h1>
+</div>
+<div class="scroll" id="rsc" style="padding-top: 4px">
+<div class="rythme"></div>
+<h2 class="rt">Ton arrivée</h2>
+<div data-arr></div>
+<p class="soft" style="font-size: 14px; margin: 14px 0">Changer un réglage ne retire ni relais, ni tampon, ni sceau.</p>
+<h2 class="rt">Postes de contrôle</h2>
+<button class="lig" id="rjl" role="switch" style="margin-bottom: 0"></button>
+<div class="lv5" id="rjn" role="group" aria-label="Niveau du JLPT" hidden></div>
+<p class="soft" style="font-size: 14px; margin: 10px 0 18px">
+Sans examen blanc, le grand sceau d'un poste se gagne en tenant ton rythme trois semaines.
+</p>
+<h2 class="rt">Fond sonore</h2>
+<button class="lig" id="rson"></button>
+<h2 class="rt">Écran</h2>
+<button class="lig" id="rve" role="switch"></button>
+<p class="soft" id="rvt" role="status" style="font-size: 14px; margin: 10px 0 18px">
+Pendant une session, ton écran reste allumé et s'assombrit après 2 minutes sans y toucher. Si tu verrouilles l'appareil, le temps continue
+de compter.<b style="display: block; margin-top: 8px; color: var(--clair)" hidden
+>Ce navigateur ne permet pas de garder l'écran allumé. Le réglage ne peut donc pas agir.</b
+>
+</p>
+<h2 class="rt">Mots japonais</h2>
+<button class="lig" id="rmr" role="switch" style="margin-bottom: 0"></button>
+<p class="soft" style="font-size: 14px; margin: 10px 0 18px">La lecture en lettres latines, par exemple « soba », s'ajoute aux hiragana.</p>
+<h2 class="rt">Rappel</h2>
+<p class="soft" style="font-size: 14px; margin: 0 0 12px">
+L'app Rappels de ton iPhone peut te prévenir. Crée un rappel, colle ce texte, puis choisis l'heure et « Répéter » tous les jours.
+</p>
+<button class="lig" id="rap" style="margin: 0 0 20px">
+<span id="rapt">Marcher sur le Tōkaidō avec Ichiri</span><b id="rapb">Copier</b>
+</button>
+<button class="lig" id="rai" data-go="aide" style="margin: 0 0 20px"><span>Comment ça marche ?</span><b>Revoir</b></button>
+<h2 class="rt">Sauvegarde</h2>
+<p class="soft" style="font-size: 14px; margin: 0 0 12px">
+Ton voyage est gardé sur cet appareil, nulle part ailleurs. Un fichier te permet de le retrouver sur un autre, ou si l'iPhone l'efface.
+</p>
+<button class="lig" id="sv" style="margin: 0"><span>Garder mon voyage</span><b>Créer un fichier</b></button
+><button class="lig" id="sr" style="margin: 0; border-top: 0"><span>Retrouver un voyage</span><b>Choisir un fichier</b></button
+><input type="file" id="sfi" accept=".json,application/json" hidden aria-label="Fichier de sauvegarde" />
+<p class="soft" id="sm" role="status" style="font-size: 14px; min-height: 20px; margin: 10px 0 20px"></p>
+<h2 class="rt">À propos</h2>
+<p class="soft" style="font-size: 14px; margin: 0 0 20px">
+Ichiri, © 2026 Eddyah, tous droits réservés. Les estampes, les sons et les polices ont leurs propres droits&nbsp;:
+<a href="CREDITS.md" target="_blank" rel="noopener" style="color: inherit">sources et licences</a>.
+</p>
+</div>
+<nav></nav>
+</section>
+<section id="voyageur">
+<div class="pic" id="vs">
+<div class="top"><h1 class="t">Qui part sur la route ?</h1></div>
+</div>
+<div class="obj" id="ob" role="group" aria-label="Personnages"></div>
+<div class="body" style="padding-top: 8px; padding-bottom: 12px"><p id="ot" style="min-height: 46px; margin-bottom: 8px"></p></div>
+<nav></nav>
+</section>
+<section id="carnet">
+<div class="body row">
+<h1 class="name" style="font-size: 32px; white-space: nowrap">Carnet de route</h1>
+</div>
+<div id="cng" role="tablist" aria-label="Carnets"></div>
+<p id="cn" class="soft cnn" role="status"></p>
+<div id="pgc">
+<div class="scroll washi" id="csc" data-k="edo">
+<div id="grid"></div>
+<p class="soft" style="font-size: 14px; margin-top: 28px">
+Tampons gravés d'après les estampes. Utagawa Hiroshige, Les Cinquante-trois Stations du Tōkaidō, vers 1834. Cooper Hewitt, Smithsonian
+Design Museum (CC0). Écriture au pinceau : d'après la police Yuji Syuku (The Yuji Project Authors,
+<a href="mot/OFL.txt" style="color: inherit">SIL Open Font License</a>), découpée trait par trait ; ordre des traits d'<a
+href="https://github.com/parsimonhi/animCJK"
+style="color: inherit"
+>AnimCJK</a
+>, extrait modifié, <a href="mot/ARPHICPL.txt" style="color: inherit">Arphic Public License</a>. Instruments : FluidR3 GM, © Frank Wen,
+<a href="son/LICENCE-instruments.txt" style="color: inherit">licence MIT</a>. Bruits de lieux :
+<a href="https://www.wildfiregames.com/" style="color: inherit">Wildfire Games</a>, 0 A.D., retouchés,
+<a href="http://creativecommons.org/licenses/by-sa/3.0/" style="color: inherit">CC BY-SA 3.0</a>.
+</p>
+</div>
+</div>
+<nav></nav>
+</section>
+<section id="estampe">
+<div class="body" style="padding-block: 6px">
+<button class="back" data-go="carnet">
+<svg
+width="22"
+height="22"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2.4"
+stroke-linecap="round"
+aria-hidden="true"
+>
+<path d="M15 5L8 12L15 19" /></svg
+>Carnet
+</button>
+</div>
+<div class="wide" id="wide" tabindex="0" aria-label="Fais glisser l'estampe"></div>
+<div class="body">
+<div class="row" style="align-items: center">
+<div>
+<h1 class="name" id="en"></h1>
+<p id="es" style="margin-top: 4px"></p>
+</div>
+<div class="washi chip rw" id="eseal"></div>
+</div>
+<button class="mob" id="emo" hidden></button><button class="cta" id="recon" style="margin-top: 14px; min-height: 48px" hidden></button>
+<div class="acts" style="margin-top: 12px"><button id="prev">Précédent</button><button id="nxt">Suivant</button></div>
+</div>
+</section>
+<section id="etape">
+<div class="pic" id="etp"></div>
+<div class="body" id="etb">
+<p class="soft" style="font-size: 15px" id="eth">Voyage terminé</p>
+<h1 class="name" id="etn" style="margin: 2px 0 6px"></h1>
+<p id="etx"></p>
+<div id="ets" aria-hidden="true"></div>
+</div>
+<div class="body" style="padding-block: 10px 14px; flex: none">
+<button class="cta" id="etc">Choisir la suite</button
+><button class="alt brd" id="etr" style="margin-top: 10px">S'arrêter ici<small>et revenir à l'accueil</small></button>
+</div>
+</section>
+<section id="kyoto">
+<div class="pic" id="kp">
+<div class="top">
+<p id="kd"></p>
+<p class="t" id="kj"></p>
+</div>
+</div>
+<div class="body" style="padding-bottom: 20px">
+<h1 class="name" id="kth"></h1>
+<p class="soft" style="margin: 8px 0 16px" id="ktx"></p>
+<button class="mob" id="kmo">
+<span>Le mot de Kyoto</span><span class="mrb"><em class="rmj" lang="ja-Latn"></em><b lang="ja"></b></span></button
+><button class="cta" id="kro" data-go="rouleau">Dérouler mon voyage</button><button class="alt" data-go="route">Revenir à l'accueil</button>
+</div>
+</section>
+<section id="rouleau">
+<div class="emaki" id="em">
+<div class="papier washi" id="pap" tabindex="0" aria-label="Le rouleau de ton voyage, d'Edo à Kyoto">
+<div class="feuille" id="feu"></div>
+</div>
+<div class="baton" id="bat" aria-hidden="true"></div>
+</div>
+<div class="body" style="padding-bottom: 12px">
+<h1 class="name" style="font-size: 28px" id="rth"></h1>
+<p class="soft" style="margin: 4px 0 12px">55 estampes, 2 postes de contrôle, <span id="rtt"></span> de concentration</p>
+<button class="cta" data-go="voyages" id="rvo"></button><button class="alt" id="rp"></button>
+</div>
+</section>
+<section id="voyages">
+<div class="body row" id="jpj">
+<h1 class="name" style="font-size: 32px">Voyages</h1>
+<div class="seg" role="group" aria-label="Façon de voir les voyages">
+<button data-vv="carte">Carte</button><button data-vv="estampes">Liste</button>
+</div>
+</div>
+<div id="jpz">
+<canvas id="jpc" role="img" aria-label="Carte du Japon avec tes routes. La fiche en bas décrit la route choisie."></canvas>
+<canvas id="jpa" aria-hidden="true"></canvas>
+<div id="jpk"></div>
+<p class="soft" id="jpp"></p>
+<div id="jpw">
+<button id="jpo">Voir où je suis</button><button id="jpr" data-go="carte" hidden>Toute la route</button
+><button id="jpt" hidden>Toute la carte</button>
+</div>
+<div id="jpf">
+<button id="jpb" aria-haspopup="dialog"><img id="jpi" alt="" /><span id="jpx"></span></button>
+<div>
+<button id="jpu" aria-label="Voyage précédent">
+<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
+<path d="M2 10L9 3L16 10" fill="none" stroke="currentColor" stroke-width="2.2" />
+</svg>
+</button>
+<button id="jpd" aria-label="Voyage suivant">
+<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
+<path d="M2 2L9 9L16 2" fill="none" stroke="currentColor" stroke-width="2.2" />
+</svg>
+</button>
+</div>
+</div>
+</div>
+<div class="scroll" id="vl" hidden></div>
+<nav></nav>
+<div id="jpv" hidden>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="jph">
+<img id="jpg" alt="" />
+<div class="body">
+<h2 class="name" id="jph" style="font-size: 28px"></h2>
+<p id="jps"></p>
+<p id="jpq"></p>
+<p id="jpe"></p>
+<button class="cta" id="jpy"></button><button class="alt" id="jpl">Revenir à la carte</button>
+<p class="soft" style="font-size: 14px">
+Sur la carte, les tracés sont simplifiés. Estampes de Hiroshige et d'Eisen : Cooper Hewitt, Smithsonian Design Museum (CC0) et
+Bibliothèque nationale de la Diète, Japon (domaine public).
+</p>
+</div>
+</div>
+</div>
+</section>
+<div class="sheet" id="fond" hidden style="z-index: 9">
+<div class="body" style="padding-bottom: 20px">
+<h2 class="name" style="font-size: 28px; margin-bottom: 12px">Fond sonore</h2>
+<div id="fl" role="radiogroup" aria-label="Fond sonore"></div>
+<p class="soft" id="fi" role="status" style="font-size: 14px; margin: 12px 0 10px"></p>
+<p class="soft" style="font-size: 14px; margin: 0 0 12px">
+On l'entend même si ton iPhone est en silencieux. Pendant une session, la musique d'une autre app se met en pause.
+</p>
+<div class="rg" id="fpl">
+<span>Bruits de pas</span>
+<div class="seg" id="fp" role="group" aria-label="Bruits de pas"></div>
+</div>
+<button class="lig" id="ft" style="margin: 12px 0 0"><span>Tu n'entends rien ?</span><b>Tester le son</b></button>
+<p class="soft" id="fr" role="status" style="font-size: 14px; margin: 8px 0 0"></p>
+<button class="cta" id="fx" style="margin-top: 16px">Fermer</button>
+</div>
+</div>
+<div id="ddv" hidden>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ddt">
+<div class="body">
+<div class="row">
+<h2 class="name" id="ddt"></h2>
+<p id="ddd" style="flex: none"></p>
+</div>
+<p class="soft" id="ddk" style="font-size: 14px; margin: 4px 0 0" hidden></p>
+<div id="ddc"></div>
+<div id="ddq" role="group" aria-label="Durées"></div>
+<p class="soft" id="ddi" role="status"></p>
+<button class="cta" id="ddo"></button
+><button class="alt brd" id="ddx" style="margin-top: 10px; min-height: 48px">Revenir à l'estampe</button>
+</div>
+</div>
+</div>
+<div id="tpv" hidden>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tph">
+<div class="body">
+<h2 class="name" id="tph"></h2>
+<p class="soft" id="tpi"></p>
+<button class="cta" id="tpo"></button><button class="alt brd" id="tpn" style="margin-top: 10px; min-height: 48px"></button>
+</div>
+</div>
+</div>
+<p id="dis" role="status"></p>
+</main>
+<script src="js/toucher.js"></script>
+<script src="js/calendrier.js"></script>
+<script src="js/sauvegarde.js"></script>
+<script src="js/donnees/voyage.js"></script>
+<script src="js/donnees/vignettes.js"></script>
+<script src="js/moteurs/voyageur.js"></script>
+<script src="js/moteurs/perso.js"></script>
+<script src="js/donnees/plans.js"></script>
+<script src="js/moteurs/ambiance.js"></script>
+<script src="js/moteurs/gain.js"></script>
+<script src="js/moteurs/postale.js"></script>
+<script src="js/moteurs/mot.js"></script>
+<script src="js/moteurs/scene.js"></script>
+<script src="js/moteurs/assis.js"></script>
+<script src="js/moteurs/pause.js"></script>
+<script src="js/moteurs/carte.js"></script>
+<script src="js/donnees/japon.js"></script>
+<script src="js/moteurs/japon.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

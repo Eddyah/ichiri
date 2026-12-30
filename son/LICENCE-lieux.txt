@@ -1,0 +1,5 @@
+Sons de lieux montés à partir d'enregistrements du jeu 0 A.D.
+Auteur d'origine : Wildfire Games, http://www.wildfiregames.com/
+Licence : Creative Commons Attribution-ShareAlike 3.0, http://creativecommons.org/licenses/by-sa/3.0/
+Fichiers dérivés, diffusés sous la même licence : village, pont, port, mer, riviere, torrent, montagne, foret, plaine, pluie, neige, salle, chevaux, tambour (.mp3) et coq.mp3.
+Retouches : montage en boucle, filtrage, mélange avec des sons calculés.

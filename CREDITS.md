@@ -1,0 +1,35 @@
+# Sources et licences
+
+Ces éléments ne sont pas couverts par la mention « tous droits réservés » du fichier [LICENSE](LICENSE).
+
+## Estampes
+
+- Utagawa Hiroshige, _Les Cinquante-trois Stations du Tōkaidō_ (vers 1834) : Cooper Hewitt, Smithsonian Design Museum, CC0. Les découpes, la carte et les décors qui en sont tirés sont des retouches.
+- Aperçus des autres routes : estampes de Hiroshige et de Keisai Eisen, Bibliothèque nationale de la Diète, Japon, domaine public ; Cooper Hewitt, CC0.
+
+## Carte du Japon
+
+- Contour du pays et lac Biwa : [Natural Earth](https://www.naturalearthdata.com/), domaine public.
+- Relief : [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), Mapzen. Données SRTM et GMTED2010 : U.S. Geological Survey ; ETOPO1 : U.S. National Oceanic and Atmospheric Administration.
+- Les villages, châteaux et arbres sont dessinés pour l'app. Les bateaux sont découpés dans des estampes de Hiroshige (Cooper Hewitt, CC0). Les tracés des routes sont simplifiés.
+
+## Sons
+
+- Bruits de lieux (`village`, `pont`, `port`, `mer`, `riviere`, `torrent`, `montagne`, `foret`, `plaine`, `pluie`, `neige`, `salle`, `chevaux`, `tambour`, `coq`) : d'après le jeu 0 A.D., Wildfire Games, retouchés, [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/). Détails : [son/LICENCE-lieux.txt](son/LICENCE-lieux.txt).
+- Sons de saison du voyage de nuit (`grenouilles`, `higurashi`, `furin`, `grillons`, `hyoshigi`) : calculés pour l'app.
+- Instruments : FluidR3 GM, © Frank Wen, licence MIT. Texte : [son/LICENCE-instruments.txt](son/LICENCE-instruments.txt).
+
+## Écriture au pinceau
+
+- Formes : d'après la police Yuji Syuku, The Yuji Project Authors, [SIL Open Font License 1.1](mot/OFL.txt), découpées trait par trait.
+- Ordre des traits : [AnimCJK](https://github.com/parsimonhi/animCJK), extrait modifié, [Arphic Public License](mot/ARPHICPL.txt).
+
+## Polices
+
+Toutes sous [SIL Open Font License 1.1](polices/OFL.txt), réduites aux caractères utilisés par l'app :
+
+- Zen Antique, © 2021 The Zen Antique Project Authors
+- Zen Kaku Gothic New, © 2022 The Zen Project Authors
+- Yuji Boku, © 2021 The Yuji Project Authors
+- New Tegomin, © 2020 The New Tegomin Project Authors
+- Macrons Antique et Macrons Kaku : les voyelles longues (ō, ū), dérivées de Zen Antique et de Zen Kaku Gothic New

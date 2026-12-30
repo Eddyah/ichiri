@@ -1,0 +1,166 @@
+const S_EDO=`Nihonbashi|日本橋|Départ au matin sur le pont
+Shinagawa|品川|Lever du jour sur la baie
+Kawasaki|川崎|Le bac de Rokugo
+Kanagawa|神奈川|Les auberges sur la colline
+Hodogaya|保土ヶ谷|Le pont de Shinmachi
+Totsuka|戸塚|Halte au salon de thé
+Fujisawa|藤沢|Le temple au-dessus du pont
+Hiratsuka|平塚|Le chemin entre les rizières
+Ōiso|大磯|La pluie de Tora
+Odawara|小田原|Le passage à gué de la Sakawa
+Hakone|箱根|La montagne et le lac
+Mishima|三島|Brume du matin
+Numazu|沼津|Pleine lune sur la rivière
+Hara|原|Le Fuji à l'aube
+Yoshiwara|吉原|L'allée de pins
+Kanbara|蒲原|Neige à la tombée du soir
+Yui|由比|Le col de Satta
+Okitsu|興津|La traversée de la rivière
+Ejiri|江尻|Les voiliers devant Miho
+Fuchū|府中|La rivière Abe
+Mariko|鞠子|La maison de thé
+Okabe|岡部|Le défilé du mont Utsu
+Fujieda|藤枝|Le relais des chevaux
+Shimada|島田|Le gué de la rivière Ōi
+Kanaya|金谷|L'autre rive de la Ōi
+Nissaka|日坂|La pierre du col
+Kakegawa|掛川|Vue du mont Akiha
+Fukuroi|袋井|Thé sous le grand arbre
+Mitsuke|見附|Les barques de la Tenryū
+Hamamatsu|浜松|Feu de camp en hiver
+Maisaka|舞坂|Le cap d'Imagiri
+Arai|荒井|Le bac du seigneur
+Shirasuka|白須賀|La mer depuis le col
+Futagawa|二川|La plaine aux petits pins
+Yoshida|吉田|Le pont de la Toyokawa
+Goyu|御油|Les aubergistes insistantes
+Akasaka|赤坂|Un soir à l'auberge
+Fujikawa|藤川|Le cortège à l'entrée du village
+Okazaki|岡崎|Le grand pont
+Chiryū|池鯉鮒|La foire aux chevaux
+Narumi|鳴海|Les étoffes teintes
+Miya|宮|La fête du sanctuaire Atsuta
+Kuwana|桑名|Les bateaux de la baie
+Yokkaichi|四日市|Coup de vent sur la rivière
+Ishiyakushi|石薬師|Le temple au pied des monts
+Shōno|庄野|L'averse
+Kameyama|亀山|Ciel clair après la neige
+Seki|関|Départ avant l'aube
+Sakashita|坂下|Les rochers du mont Fudesute
+Tsuchiyama|土山|Pluie de printemps
+Minakuchi|水口|Les femmes au travail
+Ishibe|石部|Danse devant l'auberge
+Kusatsu|草津|Les porteurs pressés
+Ōtsu|大津|La maison de thé de la source
+Kyoto|京都|Le grand pont de Sanjō`.split(`
+`).map((a,e)=>{const[i,s,r]=a.split("|");return{n:e+1,o:e+1,f:i,j:s,s:r}}),NUITS=`Le grand pont, entre les entrepôts et le château d'Edo
+Les auberges sur pilotis au bord de la baie
+Le bac de la rivière Tama
+Les maisons de thé de la côte, face à la mer
+Le pont et ses auberges à toit de chaume
+La lanterne de pierre et la route de Kamakura
+Le torii d'Enoshima et le temple sur la colline
+La route qui zigzague vers le mont Kōrai
+La pluie sur les pins du rivage
+Le château, la rivière et le marchand de lanternes
+Le poste de contrôle au bord du lac
+Le grand sanctuaire et ses lanternes
+Le pèlerin au masque de tengu, le long de l'eau
+Le Fuji au-dessus des rizières
+L'allée de pins, avec le Fuji à gauche
+Le village au pied de la montagne
+Le sentier de falaise de Satta
+Le passage à gué, sous le temple
+Le port et la langue de sable de Miho
+Les mochis de la rivière Abe
+L'auberge à la soupe d'igname
+Le défilé d'Utsu et son ruisseau
+Le bureau où l'on change de chevaux
+La traversée de la rivière Ōi, à dos de porteurs
+La montée pavée, au-dessus de l'Ōi
+Le col et la pierre qui pleure la nuit
+Le pont, le château et les cerfs-volants
+La bouilloire sous l'auvent, au bord des champs
+Les barques de la rivière Tenryū
+Le feu des porteurs sous le grand cèdre
+L'embarcadère et les pieux du chenal
+La grande barque de cérémonie et le poste de contrôle
+La descente vers l'océan
+La lande et ses trois musiciennes
+Le château en travaux et le long pont
+La rue des auberges, à l'heure des clients
+La cour de l'auberge et son jardin
+L'entrée du bourg et ses trois chiens
+Le pont de Yahagi et le château
+La foire aux chevaux sous le grand pin
+La rue des tissus teints d'Arimatsu
+La tour-lanterne et le départ des bateaux
+Le château posé sur l'eau
+Le coup de vent, et le chapeau qui s'envole
+Le temple dans son bosquet, au bout du chemin
+L'averse sur la pente
+Le cortège qui monte au château
+Le départ d'un seigneur devant son auberge
+La maison de thé face au mont Fudesute
+Le pont sous la pluie, près du sanctuaire
+Les lanières de calebasse qui sèchent
+Les danseurs devant l'auberge aux brochettes
+La boutique de mochis et les palanquins pressés
+Le puits jaillissant et les chars à bœufs
+Le pont de Sanjō et les collines de l'Est`.split(`
+`).map((a,e)=>({...S_EDO[e],s:a,nuit:1,n:55-e,i:e==48?"sakanoshita":S_EDO[e].f.normalize("NFD").replace(/[^a-z]/gi,"").toLowerCase()})).reverse(),VO={edo:{n:"Tōkaidō",t:"D'Edo à Kyoto",e:"55 estampes",ok:1,im:"e/18.jpg",sc:18,d:"L'estampe s'imprime couleur par couleur, une à chaque quart du chemin."},nuit:{n:"Tōkaidō de nuit",t:"Le retour, de Kyoto à Edo",e:"55 estampes",c:"Arrive à Kyoto pour l'ouvrir.",o:"S'ouvre à Kyoto",im:"e/nuite.jpg",po:"34% 50%",sc:1,d:"Tu rentres à Edo à la lanterne, par les mêmes relais dans l'autre sens, et le paysage suit la saison."},nikko:{n:"Nikkō Kaidō",t:"D'Edo à Nikkō",e:"21 relais",c:"Termine le voyage de nuit pour l'ouvrir.",o:"S'ouvre après le voyage de nuit",im:"w/nikko.jpg",po:"50% 12%",g:["nikko"],d:"Une route courte vers les cascades et le sanctuaire, pour un petit objectif."},naka:{n:"Nakasendō",t:"D'Edo à Kyoto",e:"69 relais",c:"Termine le Nikkō Kaidō pour l'ouvrir.",o:"S'ouvre après le Nikkō Kaidō",im:"e/n21.jpg",sc:"n21",d:"La grande route des montagnes, en estampes de Hiroshige et Eisen."},shikoku:{n:"Shikoku",t:"Le tour de l'île",e:"88 temples",c:"Termine le Nakasendō pour l'ouvrir.",o:"S'ouvre après le Nakasendō",im:"w/naruto.jpg",po:"50% 60%",g:["naruto","zozu"],d:"L'objectif long, un temple après l'autre."}};for(const[a,e,i,s]of[["Extension Osaka","De Kyoto à Osaka","4 étapes","osaka"],["Ōshū Kaidō","D'Utsunomiya à Shirakawa","10 étapes","matsushima"],["Hokkoku Kaidō","D'Oiwake à Takada","25 étapes","zenkoji"],["Nagasaki Kaidō","De Kokura à Nagasaki","25 étapes","nagasaki"],["Saigoku","Pèlerinage de Kannon","33 temples","saigoku33"],["Kōshū Kaidō","D'Edo à Shimo-Suwa","44 ou 45 étapes","koshu"],["Saigoku Kaidō","De Kyoto à Shimonoseki","environ 50 étapes","saigokukaido"],["Kumano Kodō","De Takijiri à Hongū","étapes à choisir","kumano"],["Saba Kaidō","D'Obama à Kyoto","étapes à choisir","maquereau"],["Route du sel","D'Itoigawa à Matsumoto","étapes à choisir","sel"],["Route d'Ise","De Yokkaichi à Ise","étapes à choisir","ise"],["Oku no Hosomichi","D'Edo à Ōgaki, avec Bashō","étapes à choisir","matsushima"]])VO[a]={n:a,t:e,e:i,im:`w/${s}.jpg`};VO["Saba Kaidō"].d="La route du maquereau, de la mer à la capitale.";const LIEUX=`pont village
+port village
+riviere village
+mer village
+pont village
+village chevaux
+village temple
+plaine foret
+pluie
+riviere village
+montagne
+foret chevaux
+riviere foret
+plaine tobi
+foret chevaux
+neige
+mer tobi
+riviere village
+port tobi
+riviere village
+salle plaine
+torrent montagne
+chevaux village
+riviere village
+riviere
+montagne
+pont vent
+feu plaine
+riviere
+feu vent
+mer tobi
+port mer
+mer foret
+foret plaine
+marteau riviere
+village salle
+salle
+village chevaux
+pont riviere
+chevaux plaine
+village
+tambour village
+port mer
+vent riviere
+temple foret
+pluie vent
+neige
+village coq
+montagne
+pluie riviere
+plaine coq
+tambour village
+village chevaux
+torrent village
+pont riviere`.split(`
+`).map(a=>a.split(" ")),SONS_NUIT={p:[{village:.75,grenouilles:.5},{grenouilles:.55,riviere:.35}],e:[{village:.75,higurashi:.6,furin:.4},{higurashi:.5,vent:.45}],a:[{village:.75,grillons:.45},{grillons:.55,vent:.45}],h:[{village:.75,hyoshigi:.6},{vent:.5,neige:.35}]},FOND={jardin:{jardin:1.2},auberge:{auberge:1.1},temple:{temple:1.2},nappes:{nappes:.65,nappes2:.65},neige:{nappes:.55,nappes2:.55,neige:.35},koto:{koto:.58,riviere:.28},pins:{koto:.58,foret:.32},flute:{flute:.75,foret:.32},large:{flute:.75,mer:.26}},CALME="koto flute jardin nappes koto auberge temple flute auberge koto temple nappes pins flute pins neige large jardin nappes koto jardin flute pins koto nappes temple flute jardin koto flute nappes large pins flute koto jardin auberge temple koto pins jardin temple large nappes temple auberge neige pins flute auberge jardin temple nappes jardin koto".split(" ");
