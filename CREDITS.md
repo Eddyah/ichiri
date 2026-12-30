@@ -6,6 +6,9 @@ Ces éléments ne sont pas couverts par la mention « tous droits réservés » 
 
 - Utagawa Hiroshige, _Les Cinquante-trois Stations du Tōkaidō_ (vers 1834) : Cooper Hewitt, Smithsonian Design Museum, CC0. Les découpes, la carte et les décors qui en sont tirés sont des retouches.
 - Utagawa Hiroshige, _Nikkō dōchū_ (route de Nikkō) : [musée municipal d'Adachi](https://jmapps.ne.jp/adachitokyo/det.html?data_id=1453), Tokyo, domaine public. Images agrandies et retouchées ; les vignettes, la carte et les découpes en sont tirées.
+- Utagawa Hiroshige et Keisai Eisen, _Les Soixante-neuf Relais du Kisokaidō_ (route du Nakasendō), Nihonbashi et relais 1 à 67 : [Bibliothèque nationale de la Diète](https://dl.ndl.go.jp/pid/1302099), Japon, domaine public. Images recadrées et redressées ; les vignettes, les tampons, la carte et les découpes en sont tirés.
+- Kusatsu (relais 68 du Nakasendō) : [Art Institute of Chicago](https://www.artic.edu/artworks/36473), CC0.
+- Ōtsu (relais 69 du Nakasendō) : ColBase (https://colbase.nich.go.jp/collection_items/tnm/A-12499-138), image recadrée et redressée. Musée national de Tokyo. La vignette, le tampon et des découpes de la carte en sont tirés.
 - Aperçus des autres routes : estampes de Hiroshige et de Keisai Eisen, Bibliothèque nationale de la Diète, Japon, domaine public ; Cooper Hewitt, CC0.
 
 ## Carte du Japon

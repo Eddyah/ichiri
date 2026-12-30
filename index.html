@@ -361,6 +361,14 @@ Ton voyage est gardé sur cet appareil, nulle part ailleurs. Un fichier te perme
 ><button class="lig" id="sr" style="margin: 0; border-top: 0"><span>Retrouver un voyage</span><b>Choisir un fichier</b></button
 ><input type="file" id="sfi" accept=".json,application/json" hidden aria-label="Fichier de sauvegarde" />
 <p class="soft" id="sm" role="status" style="font-size: 14px; min-height: 20px; margin: 10px 0 20px"></p>
+<h2 class="rt">Estampes</h2>
+<p class="soft mention" style="margin: 0 0 20px">
+Tōkaidō : Utagawa Hiroshige, Cooper Hewitt, Smithsonian Design Museum (CC0). Nikkō : Utagawa Hiroshige, musée municipal d'Adachi, Tokyo
+(domaine public). Nakasendō : Utagawa Hiroshige et Keisai Eisen, Bibliothèque nationale de la Diète, Japon (domaine public) ; Kusatsu :
+Art Institute of Chicago (CC0) ; Ōtsu :
+<a href="https://colbase.nich.go.jp/collection_items/tnm/A-12499-138" target="_blank" rel="noopener">ColBase</a>, musée national de Tokyo,
+image recadrée et redressée.
+</p>
 <h2 class="rt">À propos</h2>
 <p class="soft" style="font-size: 14px; margin: 0 0 20px">
 Ichiri, © 2026 Eddyah, tous droits réservés. Les estampes, les sons et les polices ont leurs propres droits&nbsp;:
@@ -430,6 +438,7 @@ aria-hidden="true"
 <div class="washi chip rw" id="eseal"></div>
 </div>
 <button class="mob" id="emo" hidden></button><button class="cta" id="recon" style="margin-top: 14px; min-height: 48px" hidden></button>
+<p class="soft mention" id="ecr"></p>
 <div class="acts" style="margin-top: 12px"><button id="prev">Précédent</button><button id="nxt">Suivant</button></div>
 </div>
 </section>
@@ -460,6 +469,7 @@ aria-hidden="true"
 <button class="mob" id="kmo">
 <span>Le mot de Kyoto</span><span class="mrb"><em class="rmj" lang="ja-Latn"></em><b lang="ja"></b></span></button
 ><button class="cta" id="kro" data-go="rouleau">Dérouler mon voyage</button><button class="alt" data-go="route">Revenir à l'accueil</button>
+<p class="soft mention" id="kcr"></p>
 </div>
 </section>
 <section id="rouleau">
@@ -520,7 +530,8 @@ aria-hidden="true"
 <button class="cta" id="jpy"></button><button class="alt" id="jpl">Revenir à la carte</button>
 <p class="soft" style="font-size: 14px">
 Sur la carte, les tracés sont simplifiés. Estampes de Hiroshige et d'Eisen : Cooper Hewitt, Smithsonian Design Museum (CC0), musée
-municipal d'Adachi et Bibliothèque nationale de la Diète, Japon (domaine public).
+municipal d'Adachi et Bibliothèque nationale de la Diète, Japon (domaine public), Art Institute of Chicago (CC0). Ōtsu : ColBase,
+musée national de Tokyo, image recadrée et redressée.
 </p>
 </div>
 </div>
@@ -575,6 +586,7 @@ On l'entend même si ton iPhone est en silencieux. Pendant une session, la musiq
 <script src="js/sauvegarde.js"></script>
 <script src="js/donnees/voyage.js"></script>
 <script src="js/donnees/nikko.js"></script>
+<script src="js/donnees/nakasendo.js"></script>
 <script src="js/donnees/vignettes.js"></script>
 <script src="js/moteurs/voyageur.js"></script>
 <script src="js/moteurs/perso.js"></script>
@@ -587,6 +599,7 @@ On l'entend même si ton iPhone est en silencieux. Pendant une session, la musiq
 <script src="js/moteurs/assis.js"></script>
 <script src="js/moteurs/pause.js"></script>
 <script src="js/donnees/carte-nikko.js"></script>
+<script src="js/donnees/carte-naka.js"></script>
 <script src="js/moteurs/carte.js"></script>
 <script src="js/donnees/japon.js"></script>
 <script src="js/moteurs/japon.js"></script>
