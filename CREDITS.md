@@ -5,6 +5,7 @@ Ces éléments ne sont pas couverts par la mention « tous droits réservés » 
 ## Estampes
 
 - Utagawa Hiroshige, _Les Cinquante-trois Stations du Tōkaidō_ (vers 1834) : Cooper Hewitt, Smithsonian Design Museum, CC0. Les découpes, la carte et les décors qui en sont tirés sont des retouches.
+- Utagawa Hiroshige, _Nikkō dōchū_ (route de Nikkō) : [musée municipal d'Adachi](https://jmapps.ne.jp/adachitokyo/det.html?data_id=1453), Tokyo, domaine public. Images agrandies et retouchées ; les vignettes, la carte et les découpes en sont tirées.
 - Aperçus des autres routes : estampes de Hiroshige et de Keisai Eisen, Bibliothèque nationale de la Diète, Japon, domaine public ; Cooper Hewitt, CC0.
 
 ## Carte du Japon
