@@ -370,7 +370,8 @@ Art Institute of Chicago (CC0) ; Ōtsu :
 <a href="https://colbase.nich.go.jp/collection_items/tnm/A-12499-138" target="_blank" rel="noopener">ColBase</a>, musée national de Tokyo,
 image recadrée et redressée. Osaka : Utagawa Hiroshige, Hasegawa Sadanobu et Utagawa Hiroshige II, Bibliothèque nationale de la Diète,
 Japon (domaine public). Ise : Utagawa Hiroshige, Utagawa Hiroshige II et gravures de Shitomi Kangetsu mises en couleur, même bibliothèque
-(domaine public) ; Yokkaichi : Cooper Hewitt (CC0).
+(domaine public) ; Yokkaichi : Cooper Hewitt (CC0). 33 temples de Saigoku : Utagawa Hiroshige II et Utagawa Kunisada, Bibliothèque
+nationale de la Diète, Japon (domaine public), images recadrées et redressées.
 </p>
 <h2 class="rt">À propos</h2>
 <p class="soft" style="font-size: 14px; margin: 0 0 20px">
@@ -440,7 +441,8 @@ aria-hidden="true"
 </div>
 <div class="washi chip rw" id="eseal"></div>
 </div>
-<button class="mob" id="emo" hidden></button><button class="cta" id="recon" style="margin-top: 14px; min-height: 48px" hidden></button>
+<button class="mob" id="emo" hidden></button><button class="mob" id="elg" hidden></button
+><button class="cta" id="recon" style="margin-top: 14px; min-height: 48px" hidden></button>
 <p class="soft mention" id="ecr"></p>
 <div class="acts" style="margin-top: 12px"><button id="prev">Précédent</button><button id="nxt">Suivant</button></div>
 </div>
@@ -534,7 +536,8 @@ aria-hidden="true"
 <p class="soft" style="font-size: 14px">
 Sur la carte, les tracés sont simplifiés. Estampes de Hiroshige et d'Eisen : Cooper Hewitt, Smithsonian Design Museum (CC0), musée
 municipal d'Adachi et Bibliothèque nationale de la Diète, Japon (domaine public), Art Institute of Chicago (CC0). Ōtsu : ColBase,
-musée national de Tokyo, image recadrée et redressée.
+musée national de Tokyo, image recadrée et redressée. 33 temples : Hiroshige II et Kunisada, Bibliothèque nationale de la Diète
+(domaine public), images recadrées et redressées.
 </p>
 </div>
 </div>
@@ -555,6 +558,16 @@ On l'entend même si ton iPhone est en silencieux. Pendant une session, la musiq
 <button class="lig" id="ft" style="margin: 12px 0 0"><span>Tu n'entends rien ?</span><b>Tester le son</b></button>
 <p class="soft" id="fr" role="status" style="font-size: 14px; margin: 8px 0 0"></p>
 <button class="cta" id="fx" style="margin-top: 16px">Fermer</button>
+</div>
+</div>
+<div id="lgv" hidden>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lgt">
+<button id="lgb" aria-label="Agrandir l'estampe"><img id="lgi" alt="" /></button>
+<div class="body">
+<h2 class="name" id="lgt" style="font-size: 28px"></h2>
+<p id="lgx"></p>
+<button class="cta" id="lgf">Fermer</button>
+</div>
 </div>
 </div>
 <div id="ddv" hidden>
@@ -592,6 +605,7 @@ On l'entend même si ton iPhone est en silencieux. Pendant une session, la musiq
 <script src="js/donnees/nakasendo.js"></script>
 <script src="js/donnees/osaka.js"></script>
 <script src="js/donnees/ise.js"></script>
+<script src="js/donnees/saigoku.js"></script>
 <script src="js/donnees/vignettes.js"></script>
 <script src="js/moteurs/voyageur.js"></script>
 <script src="js/moteurs/perso.js"></script>
@@ -607,6 +621,7 @@ On l'entend même si ton iPhone est en silencieux. Pendant une session, la musiq
 <script src="js/donnees/carte-naka.js"></script>
 <script src="js/donnees/carte-osaka.js"></script>
 <script src="js/donnees/carte-ise.js"></script>
+<script src="js/donnees/carte-saigoku.js"></script>
 <script src="js/donnees/series.js"></script>
 <script src="js/moteurs/carte.js"></script>
 <script src="js/donnees/japon.js"></script>
